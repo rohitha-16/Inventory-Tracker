@@ -1,5 +1,4 @@
 import React, { useState, useMemo } from 'react';
-import useLocalStorage from './hooks/useLocalStorage';
 import InventoryForm from './components/InventoryForm';
 import InventoryList from './components/InventoryList';
 import { exportCSV, parseCSVFile } from './utils/csv';
@@ -8,6 +7,7 @@ import './App.css';
 import { useAuth } from './context/AuthContext';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
+import UseLocalStorage from '../Hook/UseLocalStorage';
 
 function makeId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2,7)}`;
@@ -15,7 +15,7 @@ function makeId() {
 
 export default function App() {
   const { user, logout } = useAuth();
-  const [items, setItems] = useLocalStorage('inventoryItems', []);
+  const [items, setItems] = UseLocalStorage('inventoryItems', []);
   const [editing, setEditing] = useState(null);
   const [q, setQ] = useState('');
   const [sortBy, setSortBy] = useState('name');
